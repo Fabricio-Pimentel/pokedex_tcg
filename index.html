@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pokédex Web - Consumo com Axios</title>
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    </head>
+    <body>
+        <header id="header">
+            <section>
+                <article>
+                    <h1>Pokecards</h1>
+                </article>
+            </section>
+        </header>
+        <main class="app">
+            <section id="banner">
+               <h1>Seja Bem vindo a nossa API do pokémon!</h1>
+               <h3>Sua Pokédex Digital está pronta!</h3>
+               <p>Pesquise pelo nome ou número e confira tipos, altura e peso de cada Pokémon.</p>
+            </section>
+            <h1>PokéCards Web</h1>
+            <form id="form-pokedex">
+                <input type="text" id="busca-pokemon" placeholder="Nome ou Nº (ex: charizard ou 6)" required>
+                <button type="submit">Pesquisar</button>
+                <a href="index.html">Resetar pesquisa</a>
+            </form>
+            <section id="resultado" aria-live="polite"></section>
+        </main>
+        <footer>
+            <p>Projeto final back-end</p>
+            <p>Fabricio - Ygor - Kalil - Leonardo - Davi - Guilherme - Arthur</p>
+            <p>TDS2 - SENAI 2026</p>
+        </footer>
+        <script src="js/api.js"></script>
+    </body>
+</html>
