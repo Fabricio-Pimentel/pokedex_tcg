@@ -17,6 +17,7 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 20px;
+    text-align: center;
 }
 
 .app {
@@ -33,13 +34,33 @@ body {
     background-color: #7f1d1d;
     border-radius: 10px;
     margin-bottom: 20px;
-    margin: 20px;
-    text-align: left;
+    margin: 0px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    width: 100%;
+}
+
+#texto {
+  text-align: left;
+  align-items: center;
+  font-size: 20px;
+}
+
+#banner img {
+  max-width: 50%;
+  height: 70%;
 }
 
 h3 {
     padding-top: 30px;
     padding-bottom: 5px;
+}
+
+h1 {
+  margin-top: 20px;
+
 }
 
 a {
@@ -61,6 +82,36 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
+}
+
+#elementais {
+  margin: 40px;
+}
+
+#elementais a {
+  padding: auto;
+  margin: auto;
+  font-size: 22px;
+}
+
+#fogo {
+  background-color: rgba(214, 70, 18, 0.877);
+}
+
+#agua {
+  background-color: #1d4ed8;
+}
+
+#planta {
+  background-color: green;
+}
+
+#terra {
+  background-color:rgba(124, 40, 40, 0.747);
+}
+
+#sobre-nós {
+  background-color: rgb(167, 125, 20);
 }
 
 #resultado > p,
