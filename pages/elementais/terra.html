@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PokéCards - Terra</title>
+        <link rel="stylesheet" href="../../css/elementais.css">
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    </head>
+    <body data-tipo="ground">
+        <header id="header">
+            <h1>PokéCards</h1>
+        </header>
+        <main class="app">
+            <section id="banner">
+                <article id="texto">
+                    <h1>Pokémon de Terra</h1>
+                    <p>Pesquise Pokémon e confira seus tipos, altura e peso.</p>
+                </article>
+                <article id="img">
+                    <img src="../../assets/img/logo.png" alt="Logo PokéCards">
+                </article>
+            </section>
+            <h1>PokéCards Web</h1>
+            <form id="form-pokedex">
+                <input type="text" id="busca-pokemon" placeholder="Nome ou Nº (ex: diglett ou 50)" required>
+                <button type="submit">Pesquisar</button>
+                <button type="button" id="resetar">Resetar pesquisa</button>
+            </form>
+            <section id="elementais">
+                <a href="../../index.html" id="comeco">Início 🌐</a>
+                <a href="fogo.html" id="fogo">Fogo 🔥</a>
+                <a href="agua.html" id="agua">Água 🌊</a>
+                <a href="planta.html" id="planta">Planta 🍃</a>
+                <a href="../equipes.html" id="sobre-nós">Sobre a Equipe 👋</a> 
+            </section>
+            <section id="resultado" aria-live="polite"></section>
+        </main>
+        <footer>
+            <p>Projeto final back-end</p>
+            <p>Fabricio - Ygor - Kalil - Leonardo - Davi - Guilherme - Arthur</p>
+            <p>TDS2 - SENAI 2026</p>
+        </footer>
+        <script src="../../js/api.js"></script>
+    </body>
+</html>

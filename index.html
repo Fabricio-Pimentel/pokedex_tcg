@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="css/style.css">
         <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     </head>
-    <body>
+    <body data-tipo="todos">
         <header id="header">
             <section>
                 <article>
@@ -17,16 +17,29 @@
         </header>
         <main class="app">
             <section id="banner">
-               <h1>Seja Bem vindo a nossa API do pokémon!</h1>
-               <h3>Sua Pokédex Digital está pronta!</h3>
-               <p>Pesquise pelo nome ou número e confira tipos, altura e peso de cada Pokémon.</p>
+                <article id="texto">
+                <h1>Seja Bem vindo a nossa API do pokémon!</h1>
+                <h3>Sua Pokédex Digital está pronta!</h3>
+                <p>Pesquise pelo nome ou número e confira tipos, altura e peso de cada Pokémon.</p>
+                <p>A seguir temos 25 pokemons de exemplo, mas não se preocupe: existem 1025 ao todo! Fique a vontade para procurar todos eles.</p>
+                </article>
+                <article id="img">
+                    <img src="assets/img/logo.png">
+                </article>
             </section>
             <h1>PokéCards Web</h1>
             <form id="form-pokedex">
                 <input type="text" id="busca-pokemon" placeholder="Nome ou Nº (ex: charizard ou 6)" required>
                 <button type="submit">Pesquisar</button>
-                <a href="index.html">Resetar pesquisa</a>
+                <button type="button" id="resetar">Resetar pesquisa</button>
             </form>
+            <section id="elementais">
+                <a href="pages/elementais/fogo.html" id="fogo">fogo 🔥</a>
+                <a href="pages/elementais/agua.html" id="agua">água 🌊</a>
+                <a href="pages/elementais/planta.html" id="planta">planta 🍃</a>
+                <a href="pages/elementais/terra.html" id="terra">terra 🪨</a>
+                <a href="../equipes.html" id="sobre-nós">Sobre a Equipe 👋</a>
+            </section>
             <section id="resultado" aria-live="polite"></section>
         </main>
         <footer>

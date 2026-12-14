@@ -1,6 +1,8 @@
 const formPokedex = document.getElementById('form-pokedex');
 const areaResultado = document.getElementById('resultado');
+const resetar = document.getElementById('resetar');
 let requisicaoAtual = 0;
+const tipoDaPagina = document.body.dataset.tipo || 'todos';
 
 function criarCard(pokemon) {
     const nome = pokemon.name.toUpperCase();
@@ -18,14 +20,25 @@ function criarCard(pokemon) {
     `;
 }
 
+resetar.addEventListener('click', () => {
+    document.getElementById('busca-pokemon').value = '';
+    carregarPokemons();
+});
+
 async function carregarPokemons() {
     const idRequisicao = ++requisicaoAtual;
     areaResultado.innerHTML = '<p>Carregando Pokémon...</p>';
 
     try {
-        const resposta = await axios.get('https://pokeapi.co/api/v2/pokemon?limit=25');
+        const endpoint = tipoDaPagina === 'todos'
+            ? 'pokemon?limit=25'
+            : `type/${encodeURIComponent(tipoDaPagina)}`;
+        const resposta = await axios.get(`https://pokeapi.co/api/v2/${endpoint}`);
+        const lista = tipoDaPagina === 'todos'
+            ? resposta.data.results
+            : resposta.data.pokemon.map(({ pokemon }) => pokemon);
         const pokemons = await Promise.all(
-            resposta.data.results.map(async ({ url }) => {
+            lista.slice(0, 25).map(async ({ url }) => {
                 const detalhe = await axios.get(url);
                 return detalhe.data;
             })
@@ -54,7 +67,16 @@ formPokedex.addEventListener('submit', async (evento) => {
         const resposta = await axios.get(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(termo)}`);
 
         if (idRequisicao === requisicaoAtual) {
-            areaResultado.innerHTML = criarCard(resposta.data);
+            const pokemon = resposta.data;
+            const pertenceAoTipo = tipoDaPagina === 'todos'
+                || pokemon.types.some(({ type }) => type.name === tipoDaPagina);
+
+            if (!pertenceAoTipo) {
+                areaResultado.innerHTML = `<div class="erro">${pokemon.name} não pertence ao tipo desta página.</div>`;
+                return;
+            }
+
+            areaResultado.innerHTML = criarCard(pokemon);
         }
     } catch (erro) {
         if (idRequisicao !== requisicaoAtual) return;
