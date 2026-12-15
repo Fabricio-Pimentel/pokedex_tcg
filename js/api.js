@@ -7,7 +7,7 @@ const tipoDaPagina = document.body.dataset.tipo || 'todos';
 function criarCard(pokemon) {
     const nome = pokemon.name.toUpperCase();
     const etiquetasTipos = pokemon.types
-        .map((item) => `<span class="badge">${item.type.name}</span>`)
+        .map((item) => `<span class="badge tipo-${item.type.name}">${item.type.name}</span>`)
         .join('');
 
     return `
@@ -37,8 +37,18 @@ async function carregarPokemons() {
         const lista = tipoDaPagina === 'todos'
             ? resposta.data.results
             : resposta.data.pokemon.map(({ pokemon }) => pokemon);
+        const pokemonsTreecko = tipoDaPagina === 'grass'
+            ? [252, 253, 254].map((id) => ({ url: `https://pokeapi.co/api/v2/pokemon/${id}/` }))
+            : [];
+        const urlsAdicionados = new Set();
+        const listaPokemon = [...lista.slice(0, 25), ...pokemonsTreecko]
+            .filter(({ url }) => {
+                if (urlsAdicionados.has(url)) return false;
+                urlsAdicionados.add(url);
+                return true;
+            });
         const pokemons = await Promise.all(
-            lista.slice(0, 25).map(async ({ url }) => {
+            listaPokemon.map(async ({ url }) => {
                 const detalhe = await axios.get(url);
                 return detalhe.data;
             })
