@@ -1,6 +1,7 @@
 const formPokedex = document.getElementById('form-pokedex');
 const areaResultado = document.getElementById('resultado');
 const resetar = document.getElementById('resetar');
+const buscaPokemon = document.getElementById('busca-pokemon');
 let requisicaoAtual = 0;
 const tipoDaPagina = document.body.dataset.tipo || 'todos';
 
@@ -21,7 +22,7 @@ function criarCard(pokemon) {
 }
 
 resetar.addEventListener('click', () => {
-    document.getElementById('busca-pokemon').value = '';
+    buscaPokemon.value = '';
     carregarPokemons();
 });
 
@@ -64,10 +65,8 @@ async function carregarPokemons() {
     }
 }
 
-formPokedex.addEventListener('submit', async (evento) => {
-    evento.preventDefault();
-
-    const termo = document.getElementById('busca-pokemon').value.toLowerCase().trim();
+async function pesquisarPokemon(termo) {
+    termo = termo.toLowerCase().trim();
     if (!termo) return;
 
     const idRequisicao = ++requisicaoAtual;
@@ -97,6 +96,11 @@ formPokedex.addEventListener('submit', async (evento) => {
             areaResultado.innerHTML = '<div class="erro">Falha de comunicação com a PokéAPI.</div>';
         }
     }
+}
+
+formPokedex.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    pesquisarPokemon(buscaPokemon.value);
 });
 
 carregarPokemons();
