@@ -164,7 +164,6 @@ a {
 
 .card:hover {
     transform: translateY(-4px);
-    border-top: 5px solid #b91c1c;
 }
 
 .card h4 {
