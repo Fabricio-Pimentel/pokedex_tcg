@@ -157,12 +157,3 @@ button:hover {
   border-radius: 6px;
   color: #fecaca;
 }
-
-footer {
-    background-color: red;
-    margin-top: 20px;
-    display: flex;
-    justify-content: space-between;
-    padding: 20px;
-    font-weight: bold;
-}
