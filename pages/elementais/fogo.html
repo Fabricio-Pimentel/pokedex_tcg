@@ -5,18 +5,29 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Pokédex Web - Consumo com Axios</title>
         <link rel="stylesheet" href="../../css/elementais.css">
+        <link rel="stylesheet" href="../../css/shared.css">
         <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     </head>
     <body data-tipo="fire">
         <header id="header">
-            <section>
-                <article>
-                    <h1>Pokecards</h1>
-                </article>
-            </section>
-        </header>
+  <div class="header-container">
+    <!-- Link semântico para resetar/voltar ao topo, substituindo a <div> -->
+    <a href="#header" class="brand" aria-label="PokéCards - Página inicial">
+      <svg class="pokeball-icon" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#1e293b" stroke-width="8"/>
+        <path d="M 6 50 A 44 44 0 0 1 94 50 Z" fill="#ef4444" stroke="#1e293b" stroke-width="8"/>
+        <line x1="6" y1="50" x2="94" y2="50" stroke="#1e293b" stroke-width="8"/>
+        <circle cx="50" cy="50" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="8"/>
+        <circle cx="50" cy="50" r="5" fill="#1e293b"/>
+      </svg>
+
+      <h1>Poké<span>Cards</span></h1>
+      <small class="api-badge">PokéAPI</small>
+    </a>
+  </div>
+</header>
         <main class="app">
-            <section id="banner">
+            <section id="banner-fogo">
                 <article id="texto">
                 <h1>Pokemons de Fogo</h1>
                 <h3>Sua Pokédex Digital está pronta!</h3>
