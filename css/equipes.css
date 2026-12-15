@@ -7,6 +7,7 @@
 body {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     background-color: #edeff3;
+    background-color:#0B132B
 }
 
 h1 {
@@ -61,7 +62,7 @@ h2 {
     flex-direction: row;
     gap: 30px;
     padding: 20px;
-    background-color: #DBEAFE;
+    background-color: #b91c1c;
     height: 500px;
     border-radius: 30px;
     margin: 10px;
@@ -107,6 +108,7 @@ a {
     margin-left: 10px;
     text-align: center;
     text-align: left;
+    color: white;
 }
 
 #banner a {
@@ -139,18 +141,18 @@ a {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 10px;
 }
 
 .card {
-    background-color: white;
+    background-color: #263a5b;
     width: 30%;
     height: 100%;
     padding: 20px;
     text-align: center;
     border-radius: 10px;
     transition: transform 0.5s;
-    border-top: 5px solid #2563EB;
+    border-top: 5px solid #5b0404;
     box-shadow: 0 3px 10px black;
 }
 
@@ -161,8 +163,8 @@ a {
 }
 
 .card:hover {
-    transform: translateY(-8px);
-    border-top: 5px solid #7C3AED;
+    transform: translateY(-4px);
+    border-top: 5px solid #b91c1c;
 }
 
 .card h4 {
@@ -184,22 +186,17 @@ footer {
     align-items: center;
 }
 
-footer p {
-    color: white;
-}
-
-#footer a:hover {
-    background-color: #2563EB;
-    transition: 0.2s;
-}
-
-#footer a {
-    background-color: #2a3f6e;
-    text-decoration: none;
-    color: white;
-    border-radius: 30px;
-    padding: 20px;
-    margin-right: 150px;
-    font-weight: bold;
-    text-align: center;
+footer {
+  background: linear-gradient(135deg, #900404 0%, #5b0404 100%);
+  border-top: 4px solid #1e293b;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
 }
