@@ -12,14 +12,6 @@ body {
   margin: 0;
 }
 
-#header {
-    background-color: red;
-    display: flex;
-    justify-content: space-between;
-    padding: 20px;
-    text-align: center;
-}
-
 .app {
     width: 100%;
     padding: 0 16px;
@@ -29,28 +21,10 @@ body {
     align-items: center;
 }
 
-#banner {
-    padding: 20px;
-    background-color: #7f1d1d;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    margin: 0px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: center;
-    width: 100%;
-}
-
 #texto {
   text-align: left;
   align-items: center;
   font-size: 20px;
-}
-
-#banner img {
-  max-width: 50%;
-  height: 70%;
 }
 
 h3 {
@@ -182,13 +156,4 @@ button:hover {
   padding: 14px;
   border-radius: 6px;
   color: #fecaca;
-}
-
-footer {
-    background-color: red;
-    margin-top: 20px;
-    display: flex;
-    justify-content: space-between;
-    padding: 20px;
-    font-weight: bold;
 }
