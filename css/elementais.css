@@ -183,6 +183,7 @@ button:hover { background: #b91c1c; }
 #agua { background: #1d4ed8; }
 #planta { background: green; }
 #terra { background: rgba(124, 40, 40, 0.747); }
+#sobre-nós { background-color: rgb(167, 125, 20); }
 
 #resultado > p,
 #resultado > .erro { grid-column: 1 / -1; }
@@ -249,4 +250,19 @@ input {
   border-radius: 6px;
   background: #7f1d1d;
   color: #fecaca;
+}
+
+footer {
+  background: linear-gradient(135deg, #900404 0%, #5b0404 100%);
+  border-top: 4px solid #1e293b;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
 }
