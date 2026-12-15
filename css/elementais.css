@@ -18,9 +18,6 @@ footer {
   background: red;
 }
 
-#header {
-  text-align: center;
-}
 
 .app {
   width: 100%;
@@ -29,8 +26,7 @@ footer {
   text-align: center;
 }
 
-#banner {
-  display: flex;
+
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -38,14 +34,6 @@ footer {
   padding: 32px;
   border-radius: 20px;
   background: linear-gradient(120deg, #7f1d1d, #ea580c);
-}
-
-body[data-tipo="water"] #banner {
-  background: linear-gradient(120deg, #082f49, #0284c7);
-}
-
-body[data-tipo="grass"] #banner {
-  background: linear-gradient(120deg, #052e16, #16a34a);
 }
 
 body[data-tipo="ground"] #banner {
@@ -196,9 +184,4 @@ input {
   border-radius: 6px;
   background: #7f1d1d;
   color: #fecaca;
-}
-
-footer {
-  margin-top: 20px;
-  font-weight: bold;
 }
