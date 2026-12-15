@@ -14,16 +14,98 @@ body {
 footer {
   display: flex;
   justify-content: space-between;
-  padding: 20px;
-  background: red;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #900404, #5b0404);
 }
-
 
 .app {
   width: 100%;
   margin: 20px auto 0;
   padding: 0 16px;
   text-align: center;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+#header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+}
+
+#header .brand:hover {
+  background: transparent;
+}
+
+#header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.75rem;
+}
+
+#header h1 span {
+  color: #facc15;
+}
+
+.api-badge {
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(6, 46, 26, 0.75);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+#header search {
+  display: block;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  padding: 4px;
+  border: 2px solid #1e293b;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.search-form input {
+  width: 210px;
+  padding: 7px 12px;
+  border: 0;
+  background: transparent;
+  color: #1e293b;
+  font-size: 0.9rem;
+}
+
+.search-form button {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #1e293b;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 [id^="banner-"] {
@@ -87,6 +169,16 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .header-container {
+    justify-content: center;
+  }
+
+  #header search,
+  .search-form,
+  .search-form input {
+    width: 100%;
+  }
+
   [id^="banner-"] {
     flex-direction: column-reverse;
     padding: 24px;
