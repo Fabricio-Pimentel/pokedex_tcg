@@ -21,12 +21,34 @@ body {
     align-items: center;
 }
 
-#texto {
   text-align: left;
-  align-items: center;
-  font-size: 20px;
 }
 
+#banner #texto::before {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  content: "POKÉCARDS  /  POKÉDEX DIGITAL";
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+#banner #texto h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.2);
+}
 h3 {
     padding-top: 30px;
     padding-bottom: 5px;
@@ -144,7 +166,6 @@ button:hover {
 
 .badge {
   display: inline-block;
-  background-color: #1d4ed8;
   color: #ffffff;
   padding: 4px 12px;
   border-radius: 4px;
@@ -153,6 +174,25 @@ button:hover {
   margin: 4px;
   text-transform: uppercase;
 }
+
+.tipo-normal { background-color: #a8a77a; color: #111827; }
+.tipo-fire { background-color: #ee8130; }
+.tipo-water { background-color: #6390f0; }
+.tipo-electric { background-color: #f7d02c; color: #111827; }
+.tipo-grass { background-color: #7ac74c; color: #111827; }
+.tipo-ice { background-color: #96d9d6; color: #111827; }
+.tipo-fighting { background-color: #c22e28; }
+.tipo-poison { background-color: #a33ea1; }
+.tipo-ground { background-color: #e2bf65; color: #111827; }
+.tipo-flying { background-color: #a98ff3; color: #111827; }
+.tipo-psychic { background-color: #f95587; }
+.tipo-bug { background-color: #a6b91a; color: #111827; }
+.tipo-rock { background-color: #b6a136; color: #111827; }
+.tipo-ghost { background-color: #735797; }
+.tipo-dragon { background-color: #6f35fc; }
+.tipo-dark { background-color: #705746; }
+.tipo-steel { background-color: #b7b7ce; color: #111827; }
+.tipo-fairy { background-color: #d685ad; color: #111827; }
 
 .erro {
   background-color: #7f1d1d;
