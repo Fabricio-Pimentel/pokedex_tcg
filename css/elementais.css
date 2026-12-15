@@ -30,27 +30,163 @@ body {
 }
 
 #banner {
-    padding: 20px;
-    background-color: #7f1d1d;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    margin: 0px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: center;
-    width: 100%;
+  --banner-dark: #7f1d1d;
+  --banner-main: #ea580c;
+  --banner-glow: rgba(251, 146, 60, 0.3);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 5vw, 72px);
+  width: 100%;
+  min-height: 300px;
+  margin: 0 0 24px;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 82% 20%, var(--banner-glow), transparent 34%),
+    linear-gradient(115deg, var(--banner-dark), var(--banner-main));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 255, 255, 0.16);
+}
+
+body[data-tipo="water"] #banner {
+  --banner-dark: #082f49;
+  --banner-main: #0284c7;
+  --banner-glow: rgba(103, 232, 249, 0.38);
+}
+
+body[data-tipo="fire"] #banner {
+  --banner-dark: #7f1d1d;
+  --banner-main: #ea580c;
+  --banner-glow: rgba(253, 186, 116, 0.38);
+}
+
+body[data-tipo="grass"] #banner {
+  --banner-dark: #052e16;
+  --banner-main: #16a34a;
+  --banner-glow: rgba(190, 242, 100, 0.35);
+}
+
+body[data-tipo="ground"] #banner {
+  --banner-dark: #451a03;
+  --banner-main: #a16207;
+  --banner-glow: rgba(253, 224, 71, 0.32);
 }
 
 #texto {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  max-width: 760px;
   text-align: left;
-  align-items: center;
-  font-size: 20px;
 }
 
-#banner img {
-  max-width: 50%;
-  height: 70%;
+#texto::before {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  content: "TIPAGEM  /  FOGO";
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+body[data-tipo="water"] #texto::before {
+  content: "TIPAGEM  /  ÁGUA";
+}
+
+body[data-tipo="grass"] #texto::before {
+  content: "TIPAGEM  /  PLANTA";
+}
+
+body[data-tipo="ground"] #texto::before {
+  content: "TIPAGEM  /  TERRA";
+}
+
+#banner #texto h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.2);
+}
+
+#banner #texto h3 {
+  margin: 18px 0 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+#banner #texto p {
+  max-width: 660px;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+}
+
+#banner #img {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 clamp(180px, 25vw, 270px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.27), rgba(255, 255, 255, 0.06) 62%);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.22), inset 0 0 35px rgba(255, 255, 255, 0.12);
+}
+
+#banner #img::before {
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  content: "";
+}
+
+#banner #img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+}
+
+@media (max-width: 640px) {
+  #banner {
+    flex-direction: column-reverse;
+    gap: 28px;
+    min-height: 0;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  #banner #img {
+    flex-basis: auto;
+    width: 180px;
+  }
+
+  #texto {
+    text-align: center;
+  }
+
+  #banner #texto p {
+    margin-right: auto;
+    margin-left: auto;
+  }
 }
 
 h3 {
@@ -166,7 +302,6 @@ button:hover {
 
 .badge {
   display: inline-block;
-  background-color: #1d4ed8;
   color: #ffffff;
   padding: 4px 12px;
   border-radius: 4px;
@@ -175,6 +310,25 @@ button:hover {
   margin: 4px;
   text-transform: uppercase;
 }
+
+.tipo-normal { background-color: #a8a77a; color: #111827; }
+.tipo-fire { background-color: #ee8130; }
+.tipo-water { background-color: #6390f0; }
+.tipo-electric { background-color: #f7d02c; color: #111827; }
+.tipo-grass { background-color: #7ac74c; color: #111827; }
+.tipo-ice { background-color: #96d9d6; color: #111827; }
+.tipo-fighting { background-color: #c22e28; }
+.tipo-poison { background-color: #a33ea1; }
+.tipo-ground { background-color: #e2bf65; color: #111827; }
+.tipo-flying { background-color: #a98ff3; color: #111827; }
+.tipo-psychic { background-color: #f95587; }
+.tipo-bug { background-color: #a6b91a; color: #111827; }
+.tipo-rock { background-color: #b6a136; color: #111827; }
+.tipo-ghost { background-color: #735797; }
+.tipo-dragon { background-color: #6f35fc; }
+.tipo-dark { background-color: #705746; }
+.tipo-steel { background-color: #b7b7ce; color: #111827; }
+.tipo-fairy { background-color: #d685ad; color: #111827; }
 
 .erro {
   background-color: #7f1d1d;
