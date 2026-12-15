@@ -12,6 +12,65 @@ body {
   margin: 0;
 }
 
+#header {
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #900404, #5b0404);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+#header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+}
+
+#header .brand:hover {
+  background: transparent;
+}
+
+#header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.75rem;
+}
+
+#header h1 span {
+  color: #facc15;
+}
+
+.api-badge {
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(6, 46, 26, 0.75);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 20px;
+  background: #7f1d1d;
+  font-weight: bold;
+}
+
 .app {
     width: 100%;
     padding: 0 16px;
